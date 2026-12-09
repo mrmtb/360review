@@ -16,6 +16,16 @@ updates:
         applies-to: "security-updates"
         patterns: ["*"]
 
+  # Test project has its own package references (xunit, Moq, coverlet, etc.)
+  - package-ecosystem: "nuget"
+    directory: "/360review.Tests"
+    patterns: ["*"]
+    multi-ecosystem-group: "dependencies"
+    groups:
+      nuget-tests-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+
   - package-ecosystem: "github-actions"
     directory: "/"
     patterns: ["*"]
